@@ -4177,18 +4177,23 @@ function saveKursDaten() {
 /* ========== HOME ========== */
 function initHome() {
   const now = new Date();
-  const end = new Date(getKursEnde());
-  const start = new Date(getKursStart());
-  const totalDays = Math.round((end - start) / 86400000);
-  const elapsed = Math.max(0, Math.round((now - start) / 86400000));
-  const remaining = Math.max(0, Math.round((end - now) / 86400000));
-  const weeks = Math.ceil(remaining / 7);
-  const lessons = remaining * 1; // 1 Einheit pro Tag Mo-Fr
-  const pct = Math.min(100, Math.round(elapsed / totalDays * 100));
+  // Alle Daten als lokale Kalendertage (Mitternacht), damit Uhrzeit/Zeitzone nichts verschiebt
+  const end = new Date(getKursEnde() + 'T00:00:00');
+  const start = new Date(getKursStart() + 'T00:00:00');
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dayDiff = (a, b) => Math.round((b - a) / 86400000);
+  // Kurstage (Mo–Fr) von a bis b, beide Tage eingeschlossen
+  const workDays = (a, b) => { let n = 0; const d = new Date(a); while (d <= b) { const w = d.getDay(); if (w >= 1 && w <= 5) n++; d.setDate(d.getDate() + 1); } return n; };
+  const remaining = Math.max(0, dayDiff(today, end));            // Kalendertage bis zum letzten Kurstag
+  const firstLeft = today > start ? today : start;
+  const lessons = workDays(firstLeft, end);                       // offene Kurstage inkl. heute und inkl. Kursende
+  const weeks = Math.ceil(lessons / 5);                         // angefangene Kurswochen (5 Kurstage = 1 Woche)
+  const totalLessons = workDays(start, end);
+  const pct = totalLessons > 0 ? Math.min(100, Math.max(0, Math.round((totalLessons - lessons) / totalLessons * 100))) : 0;
 
-  document.getElementById('cd-days').textContent = remaining;
+  document.getElementById('cd-days').textContent = lessons;   // Kurstage Mo–Fr (Montag bis Kursende mitgezählt)
   document.getElementById('cd-weeks').textContent = weeks;
-  document.getElementById('cd-lessons').textContent = Math.min(remaining, 35);
+  document.getElementById('cd-lessons').textContent = lessons;
   document.getElementById('prog-bar').style.width = pct + '%';
   document.getElementById('prog-pct').textContent = pct + '%';
 
