@@ -383,14 +383,18 @@ html,body{height:100%;width:100%;margin:0;padding:0;font-family:var(--font);font
 /* 03.12. Tom 2.0: Gesicht, Gangart, lustige Reaktionen */
 .tf-eyes{animation:tfBlink 4.2s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes tfBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.tf-walking .tf-legL{animation:tfLegA .5s ease-in-out infinite}
-.tf-walking .tf-legR{animation:tfLegB .5s ease-in-out infinite}
-.tf-walking .tf-armL{animation:tfLegA .5s ease-in-out infinite}
-.tf-walking .tf-armR{animation:tfLegB .5s ease-in-out infinite}
+.tf-walking .tf-legL{animation:tfLegA .5s cubic-bezier(.45,0,.55,1) infinite}
+.tf-walking .tf-legR{animation:tfLegB .5s cubic-bezier(.45,0,.55,1) infinite}
+.tf-walking .tf-armL{animation:tfArmA .5s cubic-bezier(.45,0,.55,1) infinite}
+.tf-walking .tf-armR{animation:tfArmB .5s cubic-bezier(.45,0,.55,1) infinite}
+.tf-walking .tf-head{animation:tfHeadBob .25s ease-in-out infinite alternate;transform-box:view-box;transform-origin:150px 113px}
+@keyframes tfArmA{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+@keyframes tfArmB{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-16deg)}}
+@keyframes tfHeadBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
 .tf-legL,.tf-legR{transform-box:view-box;transform-origin:150px 152px}
 .tf-armL,.tf-armR{transform-box:view-box;transform-origin:150px 123px}
-@keyframes tfLegA{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-38deg)}}
-@keyframes tfLegB{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(38deg)}}
+@keyframes tfLegA{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-26deg)}}
+@keyframes tfLegB{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(26deg)}}
 .tf-cheer .tf-armL{animation:tfCheerL .5s ease-in-out infinite alternate}
 .tf-cheer .tf-armR{animation:tfCheerR .5s ease-in-out infinite alternate}
 @keyframes tfCheerL{from{transform:rotate(0)}to{transform:rotate(-25deg)}}
@@ -435,6 +439,36 @@ html,body{height:100%;width:100%;margin:0;padding:0;font-family:var(--font);font
 @keyframes tsLaugh{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.tf-eyes,.tf-startle,.tf-kern,.tf-float,.tf-snore,.tf-nod,.tf-yawn,.tf-spark,.tf-sweat,.tf-dash,.tf-zap,.tf-walking .tf-legL,.tf-walking .tf-legR,.tf-walking .tf-armL,.tf-walking .tf-armR,.tf-cheer .tf-armL,.tf-cheer .tf-armR{animation:none}.tf-excl,.tf-kern,.tf-float{opacity:1}}
 .vts-svg{width:100%;max-width:440px;display:block;margin:4px auto 6px;background:rgba(125,211,252,.12);border-radius:12px;overflow:hidden}
+.vts-in{animation:vtsIn 1s cubic-bezier(.3,1.25,.6,1) both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes vtsIn{0%{transform:translateX(var(--from,-80px));opacity:0}20%{opacity:1}12%,36%,60%{translate:0 0}24%,48%{translate:0 -4px}80%{transform:translateX(0) scale(1.05,.95)}100%{transform:translateX(0) scale(1,1)}}
+.vts-in > g:not(.tf-walking) .tf-legL{animation:tfLegA .3s cubic-bezier(.45,0,.55,1) 3}
+.vts-in > g:not(.tf-walking) .tf-armL{animation:tfArmB .3s cubic-bezier(.45,0,.55,1) 3}
+.vts-in > g:not(.tf-walking) .tf-armR{animation:tfArmA .3s cubic-bezier(.45,0,.55,1) 3}
+.vts-in > g:not(.tf-walking) .tf-legR{animation:tfLegB .3s cubic-bezier(.45,0,.55,1) 3}
+.vts-idle .tf-armL{animation:vtsSwayL 3.4s ease-in-out infinite}
+.vts-idle .tf-armR{animation:vtsSwayR 3.1s ease-in-out infinite}
+@keyframes vtsSwayL{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes vtsSwayR{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+.tf-cheer .vts-idle .tf-armL{animation:tfCheerL .5s ease-in-out infinite alternate}
+.tf-cheer .vts-idle .tf-armR{animation:tfCheerR .5s ease-in-out infinite alternate}
+.tf-walking .vts-idle .tf-armL{animation:tfArmA .5s cubic-bezier(.45,0,.55,1) infinite}
+.tf-walking .vts-idle .tf-armR{animation:tfArmB .5s cubic-bezier(.45,0,.55,1) infinite}
+.tf-walking .vts-idle .tf-head{animation:tfHeadBob .25s ease-in-out infinite alternate}
+.vts-idle{animation:vtsBreath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes vtsBreath{0%,100%{transform:scale(1,1) translateY(0)}50%{transform:scale(1.012,1.025) translateY(-.6px)}}
+.vts-idle .tf-head:not(.tf-nod){animation:vtsTilt 5s ease-in-out infinite;transform-box:view-box;transform-origin:150px 113px}
+@keyframes vtsTilt{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-7deg)}80%{transform:rotate(5deg)}90%{transform:rotate(0)}}
+.vts-hop{animation:vtsHop .55s ease-out 2;transform-box:fill-box;transform-origin:center bottom}
+@keyframes vtsHop{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-18px) scale(.97,1.05)}85%{transform:translateY(0) scale(1.04,.95)}}
+.vts-pop{animation:vtsPop .45s cubic-bezier(.3,1.6,.6,1) both;animation-delay:var(--pd,0s);transform-box:fill-box;transform-origin:center}
+.vts-pop.vts-float,.vts-pop.vts-bounce,.vts-pop.vts-spider,.vts-pop.vts-fly,.vts-pop.vts-roll,.vts-pop.tf-spark,.vts-pop.vts-plane,.vts-pop.tom-ring,.vts-pop.vts-flash{animation-delay:0s}
+@keyframes vtsPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.vts-pop.tf-spark{animation:tfSpark 1.8s ease-in-out infinite}.vts-pop.tom-ring{animation:tomRing .35s infinite}
+.vts-sb{animation:vtsSb .4s cubic-bezier(.3,1.6,.6,1) both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes vtsSb{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.vts-plane{animation:vtsPlane 4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes vtsPlane{0%{transform:translate(-200px,30px)}100%{transform:translate(200px,-20px)}}
+@media (prefers-reduced-motion:reduce){.vts-in,.vts-idle,.vts-hop,.vts-pop,.vts-sb,.vts-plane,.vts-idle .tf-head{animation:none}}
 .vts-svg.sm{max-width:320px}.vts-qfig{margin:0 0 6px}
 .vts-top{display:flex;justify-content:space-between;font-size:13px;color:var(--fg-muted);margin:2px 0 4px}
 .vts-q{font-size:17px;font-weight:700;color:var(--fg);text-align:center;margin:2px 0}
@@ -5702,16 +5736,16 @@ function vtpBuildGen(k){
    Neue Szenen einfach hier ergänzen (kein neues Wort anlegen – w muss im Thema vorhanden sein). */
 const VTS_UI={
   de:{title:'🎭 Tom, Sara & John',intro:'Schau dir die Szene an und wähle das passende Wort. Tom, seine Frau Sara und ihr frecher Sohn John spielen es dir vor.',
-    feel:'Wie fühlt sich {n}?',wear:'Was trägt {n}?',body:'Was ist los mit {n}?',wx:'Wie ist das Wetter?',fam:'Wer ist das?',do:'Was macht {n}?',gen:'Welches Wort passt?',
+    eat:'Was isst oder trinkt {n}?',feel:'Wie fühlt sich {n}?',wear:'Was trägt {n}?',body:'Was ist los mit {n}?',wx:'Wie ist das Wetter?',fam:'Wer ist das?',do:'Was macht {n}?',gen:'Welches Wort passt?',
     listen:'🔊 Satz anhören',ok:'✅ Richtig!',no:'❌ Richtig ist:',next:'Nächste Szene →',mean:'Bedeutung',scene:'Szene',score:'richtig'},
   ar:{title:'🎭 توم وسارة وجون',intro:'شاهد المشهد واختر الكلمة المناسبة. توم وزوجته سارة وابنهما الشقي جون يمثّلونها لك.',
-    feel:'كيف يشعر {n}؟',wear:'ماذا يرتدي {n}؟',body:'ما مشكلة {n}؟',wx:'كيف الطقس؟',fam:'من هذا؟',do:'ماذا يفعل {n}؟',gen:'أي كلمة مناسبة؟',
+    eat:'ماذا يأكل أو يشرب {n}؟',feel:'كيف يشعر {n}؟',wear:'ماذا يرتدي {n}؟',body:'ما مشكلة {n}؟',wx:'كيف الطقس؟',fam:'من هذا؟',do:'ماذا يفعل {n}؟',gen:'أي كلمة مناسبة؟',
     listen:'🔊 استمع إلى الجملة',ok:'✅ صحيح!',no:'❌ الصحيح:',next:'المشهد التالي ←',mean:'المعنى',scene:'مشهد',score:'صحيح'},
   ka:{title:'🎭 ტომი, სარა და ჯონი',intro:'დახედე სცენას და აირჩიე შესაფერისი სიტყვა. ტომი, მისი ცოლი სარა და მათი ცელქი შვილი ჯონი გითამაშებენ.',
-    feel:'როგორ გრძნობს თავს {n}?',wear:'რა აცვია {n}-ს?',body:'რა სჭირს {n}-ს?',wx:'როგორი ამინდია?',fam:'ვინ არის ეს?',do:'რას აკეთებს {n}?',gen:'რომელი სიტყვა ჯდება?',
+    eat:'რას ჭამს ან სვამს {n}?',feel:'როგორ გრძნობს თავს {n}?',wear:'რა აცვია {n}-ს?',body:'რა სჭირს {n}-ს?',wx:'როგორი ამინდია?',fam:'ვინ არის ეს?',do:'რას აკეთებს {n}?',gen:'რომელი სიტყვა ჯდება?',
     listen:'🔊 წინადადების მოსმენა',ok:'✅ სწორია!',no:'❌ სწორია:',next:'შემდეგი სცენა →',mean:'მნიშვნელობა',scene:'სცენა',score:'სწორი'},
   tr:{title:'🎭 Tom, Sara ve John',intro:'Sahneye bak ve uygun kelimeyi seç. Tom, karısı Sara ve yaramaz oğulları John sana canlandırıyor.',
-    feel:'{n} nasıl hissediyor?',wear:'{n} ne giyiyor?',body:'{n}\'in nesi var?',wx:'Hava nasıl?',fam:'Bu kim?',do:'{n} ne yapıyor?',gen:'Hangi kelime uyar?',
+    eat:'{n} ne yiyor veya içiyor?',feel:'{n} nasıl hissediyor?',wear:'{n} ne giyiyor?',body:'{n}\'in nesi var?',wx:'Hava nasıl?',fam:'Bu kim?',do:'{n} ne yapıyor?',gen:'Hangi kelime uyar?',
     listen:'🔊 Cümleyi dinle',ok:'✅ Doğru!',no:'❌ Doğrusu:',next:'Sonraki sahne →',mean:'Anlamı',scene:'Sahne',score:'doğru'}
 };
 const VTS_NAME={tom:{de:'Tom',ar:'توم',ka:'ტომი',tr:'Tom'},sara:{de:'Sara',ar:'سارة',ka:'სარა',tr:'Sara'},max:{de:'John',ar:'جون',ka:'ჯონი',tr:'John'}};
@@ -5719,19 +5753,19 @@ const VTP_TOM={
   feelings:[
     {w:'happy',s:"It's Tom's birthday. He is happy.",q:'feel',a:[{f:'😃',x:150,p:'up',an:'tf-cheer'}],pr:[['🎂',235,172,34],['🎈',75,62,30,'vts-float'],['🎈',245,52,26,'vts-float']]},
     {w:'sad',s:"Tom's ice cream fell on the floor. He is sad.",q:'feel',a:[{f:'😢',x:140}],pr:[['🍦',200,184,24,'vts-tip']]},
-    {w:'angry',s:"John drew on the wall. Tom is angry!",q:'feel',a:[{f:'😠',x:95,an:'vts-shake'},{w:'max',f:'😜',x:205,p:'hold',on:[['🖍️','hand',16]]}],pr:[['〰️',272,96,30],['😺',272,130,24]]},
-    {w:'scared',s:"There's a spider! Tom is scared.",q:'feel',a:[{f:'😨',x:120,p:'up',an:'vts-shake'},{w:'max',f:'😂',x:235,an:'ts-laugh'}],h:0,pr:[['|',182,30,24],['🕷️',182,62,26,'vts-spider']]},
+    {w:'angry',s:"John drew on the wall. Tom is angry!",q:'feel',sb:[0,'JOHN!!!'],a:[{f:'😠',x:95,an:'vts-shake'},{w:'max',f:'😜',x:205,p:'hold',on:[['🖍️','hand',16]]}],pr:[['〰️',272,96,30],['😺',272,130,24]]},
+    {w:'scared',s:"There's a spider! Tom is scared.",q:'feel',sb:[1,'Haha!'],a:[{f:'😨',x:120,p:'up',an:'vts-shake'},{w:'max',f:'😂',x:235,an:'ts-laugh'}],h:0,pr:[['|',182,30,24],['🕷️',182,62,26,'vts-spider']]},
     {w:'tired',s:"It's midnight. Tom is very tired.",q:'feel',fx:'night',a:[{f:'😩',x:150}],pr:[['🌙',55,45,28],['🕛',255,50,28]]},
     {w:'bored',s:"There's nothing on TV. Tom is bored.",q:'feel',a:[{f:'😒',x:110}],pr:[['📺',235,140,46],['💤',150,48,18,'vts-float']]},
     {w:'excited',s:"Tom has got tickets for the football match. He is excited!",q:'feel',a:[{f:'😃',x:140,p:'up',an:'tom-bob',on:[['🎟️','hand',18]]}],pr:[['⚽',240,170,30,'vts-bounce']]},
-    {w:'surprised',s:"Sara gives Tom a present. He is surprised!",q:'feel',a:[{f:'😮',x:100},{w:'sara',f:'😊',x:210,p:'hold',on:[['🎁','hand',24]]}],h:0},
+    {w:'surprised',s:"Sara gives Tom a present. He is surprised!",q:'feel',sb:[1,'For you!'],a:[{f:'😮',x:100},{w:'sara',f:'😊',x:210,p:'hold',on:[['🎁','hand',24]]}],h:0},
     {w:'proud',s:"John won a cup. Tom is proud of him.",q:'feel',a:[{f:'😊',x:100},{w:'max',f:'😃',x:215,p:'up',an:'tom-bob',on:[['🏆','hand',22]]}],h:0},
     {w:'embarrassed',s:"Tom called his teacher \"Mum\". He is embarrassed.",q:'feel',a:[{f:'😊',x:120}],pr:[['Mum?',220,70,15,'vts-txt']]},
     {w:'nervous',s:"Tom has got an exam today. He is nervous.",q:'feel',a:[{f:'😬',x:130,an:'vts-shake'}],pr:[['📝',230,150,34],['⏰',230,60,26]]},
     {w:'confused',s:"Tom can't read the map. He is confused.",q:'feel',a:[{f:'😕',x:140,p:'hold',on:[['🗺️','hand',26]]}]},
     {w:'hungry',s:"Sara is cooking. John is very hungry!",q:'feel',a:[{w:'sara',f:'🙂',x:100,p:'hold',on:[['🍳','hand',22]]},{w:'max',f:'😮',x:220,an:'tom-bob'}],h:1,pr:[['💭',245,70,36],['🍝',245,68,16]]},
     {w:'relaxed',s:"It's Sunday. Tom is lying on the sofa. He is relaxed.",q:'feel',a:[{f:'😎',x:140,p:'cross'}],pr:[['🛋️',140,168,96],['🍹',245,170,26]]},
-    {w:'jealous',s:"Tom and Sara are dancing. John is jealous.",q:'feel',fx:'notes',a:[{f:'😍',x:70,an:'ts-dance'},{w:'sara',f:'😍',x:150,an:'ts-dance2'},{w:'max',f:'😒',x:250,p:'cross'}],h:2}
+    {w:'jealous',s:"Tom and Sara are dancing. John is jealous.",q:'feel',sb:[2,'And me?'],fx:'notes',a:[{f:'😍',x:70,an:'ts-dance'},{w:'sara',f:'😍',x:150,an:'ts-dance2'},{w:'max',f:'😒',x:250,p:'cross'}],h:2}
   ],
   clothes:[
     {w:'hat',s:"Tom is wearing a funny hat.",q:'wear',a:[{f:'😃',x:150,on:[['🎩','head',30]]}],pr:[['✨',205,70,18,'tf-spark']]},
@@ -5740,24 +5774,24 @@ const VTP_TOM={
     {w:'trainers (AE: sneakers)',g:'trainers',s:"John is wearing new trainers. He runs very fast!",q:'wear',a:[{w:'max',f:'😃',x:150,an:'tom-bob',on:[['👟','feet',30]]}],pr:[['💨',90,170,24,'vts-float']]},
     {w:'scarf',s:"It's cold. Sara is wearing a scarf.",q:'wear',fx:'snow',a:[{w:'sara',f:'🙂',x:150,on:[['🧣','neck',26]]}]},
     {w:'coat',s:"\"Put on your coat, John!\" says Sara.",q:'gen',a:[{w:'sara',f:'😠',x:100,p:'hold',on:[['🧥','hand',28]]},{w:'max',f:'😜',x:220}],fx:'snow'},
-    {w:'socks',s:"Tom is wearing socks with sandals! Sara is laughing.",q:'wear',a:[{f:'😎',x:100,on:[['🧦','feet',24]]},{w:'sara',f:'😂',x:215,an:'ts-laugh'}],h:0},
+    {w:'socks',s:"Tom is wearing socks with sandals! Sara is laughing.",q:'wear',sb:[1,'Oh, Tom!'],a:[{f:'😎',x:100,on:[['🧦','feet',24]]},{w:'sara',f:'😂',x:215,an:'ts-laugh'}],h:0},
     {w:'boots',s:"It's raining. John is wearing his boots.",q:'wear',fx:'rain',a:[{w:'max',f:'😃',x:150,an:'tom-bob',on:[['🥾','feet',28]]}],pr:[['💦',95,185,20]]},
     {w:'gloves',s:"It's freezing. Sara is wearing gloves.",q:'wear',fx:'snow',a:[{w:'sara',f:'🙂',x:150,p:'hold',on:[['🧤','hand',22]]}]},
     {w:'T-shirt',s:"John is wearing a green T-shirt.",q:'wear',a:[{w:'max',f:'😜',x:150}]}
   ],
   body:[
-    {w:'stomach ache',s:"Tom ate three pizzas. Now he has a stomach ache.",q:'body',a:[{f:'🤢',x:120,p:'belly'}],pr:[['🍕',220,180,22],['🍕',245,180,22],['🍕',232,162,22]]},
+    {w:'stomach ache',s:"Tom ate three pizzas. Now he has a stomach ache.",q:'body',sb:[0,'Ohhh…'],a:[{f:'🤢',x:120,p:'belly'}],pr:[['🍕',220,180,22],['🍕',245,180,22],['🍕',232,162,22]]},
     {w:'sore throat',s:"Sara has a sore throat. She drinks hot tea.",q:'body',a:[{w:'sara',f:'😢',x:130,on:[['🧣','neck',22]]}],pr:[['🍵',225,170,30]]},
     {w:'sprained ankle',s:"John fell off his skateboard. Now he has a sprained ankle.",q:'body',a:[{w:'max',f:'😢',x:140,on:[['🩹','footR',24]]}],pr:[['🛹',235,186,30,'vts-roll']]},
     {w:'head',s:"Tom hit his head on the door. Ouch!",q:'body',a:[{f:'😵',x:150,p:'head'}],pr:[['🚪',240,140,60],['⭐',165,60,16,'tf-spark']]},
     {w:'tooth (pl. teeth)',g:'tooth',s:"John ate too many sweets. Now his tooth hurts.",q:'body',a:[{w:'max',f:'😢',x:140,p:'mouth',on:[['🦷','cheek',18]]}],pr:[['🍬',225,180,22],['🍭',250,170,24]]},
-    {w:'foot (pl. feet)',g:'foot',s:"Ouch! John stood on Sara's foot.",q:'body',a:[{w:'sara',f:'😠',x:115,an:'vts-shake'},{w:'max',f:'😜',x:195,an:'ts-laugh'}],h:0,pr:[['💥',142,184,20]]},
+    {w:'foot (pl. feet)',g:'foot',s:"Ouch! John stood on Sara's foot.",q:'body',sb:[1,'Oops!'],a:[{w:'sara',f:'😠',x:115,an:'vts-shake'},{w:'max',f:'😜',x:195,an:'ts-laugh'}],h:0,pr:[['💥',142,184,20]]},
     {w:'to brush your teeth',g:'brushing his teeth',s:"John is brushing his teeth.",q:'do',a:[{w:'max',f:'😃',x:150,p:'mouth',on:[['🪥','mouth',18]]}],pr:[['🫧',185,120,18,'vts-float']]},
     {w:'arm',g:'arms',s:"Tom is lifting weights. He has got strong arms.",q:'gen',a:[{f:'💪',x:150,p:'flex'}],pr:[['🏋️',235,170,30]]}
   ],
   weather:[
     {w:'sunny',s:"It's sunny. Tom is wearing sunglasses.",q:'wx',fx:'sun',a:[{f:'😎',x:140}]},
-    {w:"It's raining.",g:'raining',s:"It's raining. Tom has got an umbrella, but John hasn't!",q:'wx',fx:'rain',a:[{f:'🙂',x:100,p:'hold',on:[['☂️','umb',40]]},{w:'max',f:'😂',x:215,an:'ts-laugh'}]},
+    {w:"It's raining.",g:'raining',sb:[1,'I love water!'],s:"It's raining. Tom has got an umbrella, but John hasn't!",q:'wx',fx:'rain',a:[{f:'🙂',x:100,p:'hold',on:[['☂️','umb',40]]},{w:'max',f:'😂',x:215,an:'ts-laugh'}]},
     {w:"It's snowing.",g:'snowing',s:"It's snowing. John throws a snowball at Tom!",q:'wx',fx:'snow',a:[{f:'😮',x:95,an:'tf-startle'},{w:'max',f:'😜',x:225,p:'up',on:[['⚪','hand',14]]}],pr:[['☃️',275,170,28]]},
     {w:'windy',s:"It's windy. Tom's hat is flying away!",q:'wx',fx:'wind',a:[{f:'😮',x:130,p:'up'}],pr:[['🎩',200,60,26,'vts-fly']]},
     {w:'boiling',s:"It's boiling today! Tom is eating ice cream.",q:'wx',fx:'sun',a:[{f:'😩',x:140,p:'hold',on:[['🍦','hand',22]]}],pr:[['🌡️',240,150,30]]},
@@ -5771,15 +5805,15 @@ const VTP_TOM={
     {w:'father / dad',g:'father',s:"Tom is John's father.",q:'fam',a:[{f:'😃',x:120},{w:'max',f:'😜',x:200}],h:0},
     {w:'parents',s:"Tom and Sara are John's parents.",q:'fam',a:[{f:'🙂',x:70},{w:'sara',f:'🙂',x:150},{w:'max',f:'😃',x:240}],h:[0,1]},
     {w:'son',s:"John is Tom and Sara's son.",q:'fam',a:[{f:'🙂',x:70},{w:'sara',f:'🙂',x:150},{w:'max',f:'😜',x:240,an:'tom-bob'}],h:2},
-    {w:'husband',s:"Tom is Sara's husband.",q:'fam',a:[{f:'😍',x:120},{w:'sara',f:'😊',x:200}],h:0,fx:'hearts'},
+    {w:'husband',s:"Tom is Sara's husband.",q:'fam',sb:[1,'My Tom!'],a:[{f:'😍',x:120},{w:'sara',f:'😊',x:200}],h:0,fx:'hearts'},
     {w:'wife',s:"Sara is Tom's wife.",q:'fam',a:[{f:'😊',x:120},{w:'sara',f:'😍',x:200}],h:1,fx:'hearts'},
     {w:'to get married',g:'getting married',s:"Tom and Sara are getting married!",q:'gen',a:[{f:'😍',x:110},{w:'sara',f:'😍',x:200,p:'hold',on:[['💐','hand',22]]}],pr:[['💒',275,120,36],['💍',155,55,20,'tf-spark']]},
     {w:'anniversary',s:"Tom gives Sara flowers. It's their wedding anniversary.",q:'gen',a:[{f:'😊',x:110,p:'hold',on:[['🌹','hand',22]]},{w:'sara',f:'😍',x:210}],fx:'hearts'},
-    {w:'baby',s:"Sara is holding a baby. John is curious.",q:'gen',a:[{w:'sara',f:'😊',x:120,p:'hold',on:[['👶','hand',24]]},{w:'max',f:'😮',x:225}]},
+    {w:'baby',s:"Sara is holding a baby. John is curious.",q:'gen',sb:[1,'Can I play with it?'],a:[{w:'sara',f:'😊',x:120,p:'hold',on:[['👶','hand',24]]},{w:'max',f:'😮',x:225}]},
     {w:'family',s:"This is Tom's family.",q:'gen',a:[{f:'😃',x:75,p:'up'},{w:'sara',f:'😃',x:160,p:'up'},{w:'max',f:'😜',x:240,p:'up',an:'tom-bob'}]}
   ],
   hobbies:[
-    {w:'to play video games',g:'playing video games',s:"John is playing video games again!",q:'do',a:[{w:'sara',f:'😠',x:95},{w:'max',f:'😜',x:210,p:'hold',on:[['🎮','hand',20]]}],h:1},
+    {w:'to play video games',g:'playing video games',s:"John is playing video games again!",q:'do',sb:[0,'Homework, John!'],a:[{w:'sara',f:'😠',x:95},{w:'max',f:'😜',x:210,p:'hold',on:[['🎮','hand',20]]}],h:1},
     {w:'to play the guitar',g:'playing the guitar',s:"Tom is playing the guitar. John doesn't like it!",q:'do',fx:'notes',a:[{f:'😎',x:110,p:'hold',an:'ts-dance',on:[['🎸','hand',30]]},{w:'max',f:'🙈',x:230}],h:0},
     {w:'to dance',g:'dancing',s:"Sara is dancing in the kitchen.",q:'do',fx:'notes',a:[{w:'sara',f:'😊',x:150,p:'up',an:'ts-dance'}]},
     {w:'to go fishing',g:'fishing',s:"Tom is fishing. He hasn't caught anything.",q:'do',a:[{f:'😴',x:120,p:'hold',on:[['🎣','hand',30]]}],pr:[['🌊',225,185,28],['🐟',260,175,20,'vts-bounce']]},
@@ -5788,7 +5822,55 @@ const VTP_TOM={
     {w:'to read books',g:'reading a book',s:"Sara is reading a book.",q:'do',a:[{w:'sara',f:'🙂',x:150,p:'hold',on:[['📖','hand',22]]}]},
     {w:'to play football',g:'playing football',s:"John is playing football.",q:'do',a:[{w:'max',f:'😃',x:140,an:'tom-bob'}],pr:[['⚽',190,180,22,'vts-bounce'],['🥅',270,160,40]]},
     {w:'to take photos',g:'taking a photo',s:"Sara is taking a photo of Tom and John.",q:'do',a:[{w:'sara',f:'😃',x:70,p:'hold',on:[['📷','hand',20]]},{f:'😃',x:180,p:'up'},{w:'max',f:'😜',x:250,p:'up'}],h:0},
-    {w:'to play board games',g:'playing a board game',s:"The family is playing a board game. Tom is losing!",q:'gen',a:[{f:'😠',x:70},{w:'sara',f:'😃',x:160},{w:'max',f:'😂',x:245,an:'ts-laugh'}],pr:[['🎲',115,180,22],['♟️',205,180,22]]}
+    {w:'to play board games',g:'playing a board game',s:"The family is playing a board game. Tom is losing!",q:'gen',sb:[2,'I win!'],a:[{f:'😠',x:70},{w:'sara',f:'😃',x:160},{w:'max',f:'😂',x:245,an:'ts-laugh'}],pr:[['🎲',115,180,22],['♟️',205,180,22]]}
+  ]
+  ,
+  food:[
+    {w:'breakfast',s:"The family is having breakfast together.",q:'gen',a:[{f:'😴',x:70},{w:'sara',f:'😊',x:160},{w:'max',f:'😃',x:245}],sb:[2,'Yummy!'],pr:[['🥐',115,170,22],['☕',205,172,20]]},
+    {w:'vegetables',s:"John doesn't like vegetables!",q:'gen',a:[{w:'sara',f:'🙂',x:105,p:'hold',on:[['🥦','hand',24]]},{w:'max',f:'🤢',x:220,p:'cross'}],h:1,sb:[1,'Yuck!']},
+    {w:'coffee',s:"Tom drinks a big cup of coffee every morning.",q:'eat',a:[{f:'😴',x:140,p:'hold',on:[['☕','hand',22]]}],sb:[0,'Zzz…'],pr:[['⏰',240,60,26,'tom-ring']]},
+    {w:'banana',s:"John is eating a banana.",q:'eat',a:[{w:'max',f:'😜',x:140,p:'hold',on:[['🍌','hand',20]]}],pr:[['🐒',240,160,30,'vts-bounce']],sb:[0,'Mmm!']},
+    {w:'soup',s:"Sara made soup. It's very hot!",q:'gen',a:[{f:'😮',x:110,an:'vts-shake'},{w:'sara',f:'😂',x:215,an:'ts-laugh'}],h:0,sb:[0,'Hot! Hot!'],pr:[['🍲',160,175,26],['♨️',160,140,18,'vts-float']]},
+    {w:'chicken',s:"Tom is eating chicken. The cat wants some too!",q:'eat',a:[{f:'😃',x:130,p:'hold',on:[['🍗','hand',22]]}],sb:[0,'Mine!'],pr:[['🐈',225,178,30,'vts-bounce']]},
+    {w:'milk',s:"John drinks a big glass of milk.",q:'eat',a:[{w:'max',f:'😃',x:150,p:'hold',on:[['🥛','hand',20]]}],sb:[0,'Ahh!']},
+    {w:'cheese',s:"Tom loves cheese, but Sara doesn't like the smell.",q:'gen',a:[{f:'😍',x:105,p:'hold',on:[['🧀','hand',22]]},{w:'sara',f:'🤢',x:215}],h:0,sb:[1,'Pooh!']},
+    {w:'apple',s:"Sara gives John an apple.",q:'gen',a:[{w:'sara',f:'😊',x:105,p:'hold',on:[['🍎','hand',20]]},{w:'max',f:'😒',x:220}],sb:[1,'Not again!']},
+    {w:'dinner',s:"It's seven o'clock. Time for dinner!",q:'gen',a:[{w:'sara',f:'😃',x:80,p:'hold',on:[['🍝','hand',22]]},{f:'😃',x:180,an:'tom-bob'},{w:'max',f:'😃',x:255,an:'tom-bob'}],sb:[0,'Come and eat!'],pr:[['🕖',160,40,22]]}
+  ],
+  shopping:[
+    {w:'expensive',s:"Tom looks at the price. It's very expensive!",q:'gen',a:[{f:'😮',x:120,an:'tf-startle'}],sb:[0,'What?!'],pr:[['⌚',230,150,34],['€999',230,110,13,'vts-txt']]},
+    {w:'cheap',s:"The T-shirt is only two euros. It's cheap!",q:'gen',a:[{w:'sara',f:'😃',x:120,p:'up',an:'tom-bob'}],pr:[['👕',230,150,34],['€2',230,110,14,'vts-txt']]},
+    {w:'trolley',s:"John is sitting in the trolley. Tom is pushing.",q:'gen',a:[{f:'😩',x:90,p:'hold'},{w:'max',f:'😜',x:200,p:'up'}],sb:[1,'Faster, Dad!'],pf:[['🛒',205,170,64]]},
+    {w:'queue',s:"There's a long queue at the checkout.",q:'gen',a:[{f:'😒',x:220},{w:'max',f:'😒',x:270}],pr:[['🧍',40,165,40],['🧍‍♀️',80,165,40],['🧍',120,165,40],['🧍‍♂️',160,165,40]],h:0},
+    {w:'receipt',s:"Look at the receipt! It's so long!",q:'gen',a:[{f:'😮',x:110,p:'hold',on:[['🧾','hand',22]]},{w:'sara',f:'😂',x:215,an:'ts-laugh'}],pr:[['〰',150,175,22]]},
+    {w:'shopping list',s:"Sara has got a shopping list.",q:'gen',a:[{w:'sara',f:'🙂',x:120,p:'hold',on:[['📝','hand',22]]}],sb:[0,'Milk, eggs, bread…']},
+    {w:'sale',s:"There's a sale! Everything is half price.",q:'gen',a:[{w:'sara',f:'😍',x:110,p:'up',an:'tom-bob'},{f:'😩',x:220}],h:0,pr:[['🔖',165,50,26],['-50%',270,60,14,'vts-txt']]},
+    {w:'wallet',s:"Tom opens his wallet. It's empty!",q:'gen',a:[{f:'😢',x:130,p:'hold',on:[['👛','hand',22]]}],pr:[['🦋',200,90,18,'vts-float'],['🦋',225,70,14,'vts-float']]},
+    {w:'to try on',g:'trying on',s:"Sara is trying on a big hat.",q:'do',a:[{w:'sara',f:'😊',x:110,on:[['👒','head',34]]},{f:'😍',x:220}],h:0,sb:[1,'Beautiful!'],pr:[['🪞',165,120,40]]},
+    {w:'cash',s:"Tom pays in cash.",q:'gen',a:[{f:'🙂',x:130,p:'hold',on:[['💵','hand',22]]}],pr:[['🏪',240,140,54]]}
+  ],
+  travel:[
+    {w:'suitcase',s:"Tom's suitcase is very heavy!",q:'gen',a:[{f:'😩',x:140,p:'hold',an:'vts-shake',on:[['🧳','hand',30]]}],sb:[0,'Ugh!']},
+    {w:'passport',s:"\"Where is my passport?\" Sara has got it.",q:'gen',a:[{f:'😨',x:105,p:'up',an:'vts-shake'},{w:'sara',f:'😊',x:215,p:'hold',on:[['🛂','hand',22]]}],sb:[1,'Here you are!']},
+    {w:'plane',s:"The family is flying to Turkey by plane.",q:'gen',a:[{f:'😃',x:75,p:'up'},{w:'sara',f:'😃',x:160,p:'up'},{w:'max',f:'😃',x:245,p:'up',an:'tom-bob'}],pr:[['✈️',160,40,30,'vts-plane']]},
+    {w:'beach',s:"The family is on the beach.",q:'gen',fx:'sun',a:[{f:'😎',x:80,p:'cross'},{w:'sara',f:'😊',x:165},{w:'max',f:'😃',x:245,an:'tom-bob'}],pr:[['⛱️',30,150,40],['🌊',290,185,24]]},
+    {w:'sun cream',s:"Sara puts sun cream on John.",q:'gen',fx:'sun',a:[{w:'sara',f:'🙂',x:110,p:'hold',on:[['🧴','hand',20]]},{w:'max',f:'😜',x:215,an:'vts-shake'}],sb:[1,"It's cold!"]},
+    {w:'souvenir',s:"John buys a souvenir for Grandma.",q:'gen',a:[{w:'max',f:'😃',x:140,p:'hold',on:[['🗿','hand',22]]}],pr:[['🏺',230,165,30]],sb:[0,'For Grandma!']},
+    {w:'delayed (by)',g:'delayed',s:"The flight is delayed. Everybody is bored.",q:'gen',a:[{f:'😒',x:80},{w:'sara',f:'😩',x:160},{w:'max',f:'😴',x:240}],pr:[['✈ 3 h',160,40,13,'vts-txt']]},
+    {w:'map',s:"Tom is reading the map. They are lost!",q:'gen',a:[{f:'😕',x:110,p:'hold',on:[['🗺️','hand',26]]},{w:'sara',f:'😠',x:215}],sb:[1,'Ask someone!']},
+    {w:'hotel',s:"This is their hotel. It's very nice!",q:'gen',a:[{f:'😃',x:60,p:'up'},{w:'sara',f:'😍',x:140}],pr:[['🏨',245,130,80]]},
+    {w:'jet lag',s:"Tom has got jet lag. He's sleeping at lunchtime.",q:'gen',a:[{f:'😴',x:130}],pr:[['🥪',230,170,26],['💤',160,55,18,'vts-float']]}
+  ],
+  house:[
+    {w:'kitchen',s:"Sara is in the kitchen.",q:'gen',a:[{w:'sara',f:'🙂',x:130,p:'hold',on:[['🍳','hand',22]]}],pr:[['FRIDGE',255,135,0],['🔪',200,160,18]]},
+    {w:'sofa',s:"John is jumping on the sofa!",q:'gen',a:[{w:'sara',f:'😠',x:90},{w:'max',f:'😜',x:210,p:'up',an:'vts-bounce'}],sb:[0,'Stop it!'],pr:[['🛋️',210,175,80]]},
+    {w:'bathroom',s:"Tom is singing in the bathroom.",q:'gen',fx:'notes',a:[{f:'😃',x:120,p:'up'},{w:'sara',f:'🙈',x:230}],pr:[['🛁',120,180,56],['🚿',165,70,26]]},
+    {w:'to do the cleaning',g:'doing the cleaning',s:"Tom and Sara are doing the cleaning. John is playing.",q:'gen',a:[{f:'😩',x:70,p:'hold',on:[['🧹','hand',26]]},{w:'sara',f:'😩',x:160,p:'hold',on:[['🧽','hand',18]]},{w:'max',f:'😜',x:250,p:'hold',on:[['🎮','hand',18]]}]},
+    {w:'window',s:"John is looking out of the window.",q:'gen',fx:'snow',a:[{w:'max',f:'😮',x:150}],pr:[['🪟',150,110,90]]},
+    {w:'stairs',s:"Tom falls down the stairs. Ouch!",q:'gen',a:[{f:'😵',x:170,an:'vts-shake'}],pr:[['🪜',90,140,70],['⭐',185,60,16,'tf-spark']]},
+    {w:'bed',s:"It's nine o'clock. John has to go to bed.",q:'gen',fx:'night',a:[{w:'sara',f:'😠',x:100},{w:'max',f:'😠',x:200,p:'cross'}],sb:[1,'Not now!'],pr:[['🛏️',270,170,44]]},
+    {w:'garden',s:"Tom is working in the garden.",q:'gen',fx:'sun',a:[{f:'🙂',x:140,p:'hold',on:[['🪴','hand',22]]}],pr:[['🌻',40,165,32],['🌳',260,145,50]]},
+    {w:'fridge',s:"It's midnight. Tom opens the fridge.",q:'gen',fx:'night',a:[{f:'😃',x:140,p:'hold',on:[['🍗','hand',20]]}],pr:[['FRIDGE',245,135,1]],sb:[0,'Shhh…']}
   ]
 };
 const VTS_ARM={'':[172,141],up:[173,92],hold:[176,126],head:[163,84],belly:[157,138],flex:[170,104],cross:[140,134],shrug:[170,118],mouth:[157,106]};
@@ -5800,7 +5882,7 @@ function vtsG(sc){ return sc.g||sc.w; }
 function vtsQ(sc){ const h=Array.isArray(sc.h)?sc.h[0]:(sc.h||0), a=sc.a[h]||sc.a[0]; return vtsU(sc.q||'gen').replace('{n}',vtsName(a.w)); }
 function vtsGap(sc){ return sc.s.replace(vtsG(sc),'___'); }
 function vtsWord(sc){ return (typeof VOKABELN!=='undefined')?VOKABELN.find(v=>v.w===sc.w):null; }
-function vtsSvg(sc,small){
+function vtsSvg(sc,small,mode){
   const E=(t,x,y,s,c)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||22)+'" text-anchor="middle" dominant-baseline="central"'+(c?' class="'+c+'"':'')+'>'+t+'</text>';
   let s='<svg viewBox="0 0 320 212" class="vts-svg'+(small?' sm':'')+'" role="img" aria-label="Tom, Sara, John">';
   const fx=sc.fx||'';
@@ -5814,9 +5896,12 @@ function vtsSvg(sc,small){
   if(fx==='wind'){ for(let i=0;i<5;i++) s+='<path class="vts-wind" style="animation-delay:'+(i*.3)+'s" d="M'+(10+i*12)+' '+(40+i*28)+' q30 -8 60 0 t60 0" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round"/>'; }
   if(fx==='notes') s+=E('♪',40,70,20,'vts-float')+E('♫',285,60,22,'vts-float')+E('♪',260,110,16,'vts-float');
   if(fx==='hearts') s+=E('💕',160,40,22,'vts-float')+E('❤️',60,60,16,'vts-float')+E('❤️',270,70,14,'vts-float');
+  const pre=s.length;
   (sc.pr||[]).forEach(p=>{ if(p[4]==='vts-txt') s+='<rect x="'+(p[1]-34)+'" y="'+(p[2]-15)+'" width="68" height="30" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><path d="M'+(p[1]-20)+' '+(p[2]+14)+' l-10 14 l18 -14 z" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><text x="'+p[1]+'" y="'+p[2]+'" font-size="'+p[3]+'" text-anchor="middle" dominant-baseline="central" font-weight="700" fill="#1f2937">'+gamE(p[0])+'</text>';
+    else if(p[0]==='FRIDGE'){ const x=p[1],y=p[2]; s+=(p[3]?'<path d="M'+(x-24)+' '+(y-50)+' L'+(x-70)+' '+(y+60)+' L'+(x-24)+' '+(y+52)+' Z" fill="#fde68a" opacity=".55"/>':'')+'<rect x="'+(x-24)+'" y="'+(y-52)+'" width="48" height="104" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><line x1="'+(x-24)+'" y1="'+(y-12)+'" x2="'+(x+24)+'" y2="'+(y-12)+'" stroke="#64748b" stroke-width="2"/><rect x="'+(x-18)+'" y="'+(y-40)+'" width="3.5" height="18" rx="1.5" fill="#64748b"/><rect x="'+(x-18)+'" y="'+(y-2)+'" width="3.5" height="24" rx="1.5" fill="#64748b"/>'; }
     else if(p[0]==='|') s+='<line x1="'+p[1]+'" y1="0" x2="'+p[1]+'" y2="'+(p[2]+24)+'" stroke="#94a3b8" stroke-width="1.2"/>';
     else s+=E(p[0],p[1],p[2],p[3],p[4]); });
+  s=vtsPopWrap(s,pre,mode);
   const H=Array.isArray(sc.h)?sc.h:(sc.h!==undefined?[sc.h]:[]);
   sc.a.forEach((a,i)=>{
     const W=a.w||'tom', dx=(a.x||150)-150, pose=a.p||'';
@@ -5827,13 +5912,20 @@ function vtsSvg(sc,small){
       else pt=VTS_AT[o[1]]||VTS_AT.body;
       on+=E(o[0],pt[0],pt[1],o[2]||20); });
     if(W==='max'&&on) on='<g transform="translate(150 186) scale(.64) translate(-150 -186)">'+on+'</g>';
-    s+='<g class="'+(a.an||'')+'"><g transform="translate('+dx+',0)">'+tomFig(a.f||'🙂',{who:W,pose:pose,noLabel:1})+on+'</g></g>';
+    const fromL=(a.x||150)<160, del=(i*.22).toFixed(2);
+    const intro=mode?(mode==='ok'?'vts-hop':''):'vts-in';
+    s+='<g class="'+intro+'" style="--from:'+(fromL?-90:90)+'px;animation-delay:'+(mode==='ok'?(i*.12).toFixed(2):del)+'s"><g class="'+(a.an||'')+'"><g class="vts-idle" style="animation-delay:-'+(i*.9).toFixed(1)+'s"><g transform="translate('+dx+',0)">'+tomFig(a.f||'🙂',{who:W,pose:pose,noLabel:1})+on+'</g></g></g></g>';
     s+='<text x="'+(a.x||150)+'" y="205" text-anchor="middle" class="tom-lbl" font-size="12">'+vtsName(W)+'</text>';
-    if(H.indexOf(i)>=0&&sc.a.length>1) s+=E('👇',a.x||150,W==='max'?96:52,20,'vts-arrow');
+    if(H.indexOf(i)>=0&&sc.a.length>1&&!(sc.sb&&sc.sb[0]===i)) s+=E('👇',a.x||150,W==='max'?96:52,20,'vts-arrow');
   });
+  (sc.pf||[]).forEach(p=>{ s+=E(p[0],p[1],p[2],p[3],p[4]); });
+  if(sc.sb){ const a=sc.a[sc.sb[0]]||sc.a[0], W=a.w||'tom', t=String(sc.sb[1]), w=Math.max(44,t.length*7.2+18), ax=a.x||150, top=W==='max'?92:58;
+    let bx=Math.min(316-w,Math.max(4,ax-w/2+(ax<160?22:-22)));
+    s+='<g class="vts-sb" style="animation-delay:'+(mode?0:(.5+sc.a.length*.22)).toFixed(2)+'s"><rect x="'+bx.toFixed(1)+'" y="'+(top-34)+'" width="'+w.toFixed(1)+'" height="24" rx="12" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M'+(ax-5)+' '+(top-11)+' L'+ax+' '+(top-2)+' L'+(ax+6)+' '+(top-11)+'" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="'+(ax-4)+'" y="'+(top-13)+'" width="9" height="3" fill="#fff"/><text x="'+(bx+w/2).toFixed(1)+'" y="'+(top-22)+'" font-size="12.5" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1f2937">'+gamE(t)+'</text></g>'; }
   if(fx==='fog') s+='<rect x="0" y="0" width="320" height="212" rx="12" fill="#cbd5e1" class="vts-fog"/>';
   return s+'</svg>';
 }
+function vtsPopWrap(s,pre,mode){ if(mode) return s; let n=0; return s.slice(0,pre)+s.slice(pre).replace(/<text /g,()=>'<text style="--pd:'+(.15+(n++)*.12).toFixed(2)+'s" ').replace(/(<text [^>]*class=")/g,'$1vts-pop ').replace(/<text (?![^>]*class=)/g,'<text class="vts-pop" '); }
 let VTS={};
 function vtsHtml(k){
   const L=VTP_TOM[k]; if(!L) return '';
@@ -5841,7 +5933,7 @@ function vtsHtml(k){
   const sc=L[st.o[st.i%L.length]], g=vtsG(sc), D=vtpD();
   if(!st.opts||st.optsFor!==st.i){ const pool=L.map(vtsG); st.opts=vtpOpts(g,pool); st.optsFor=st.i; }
   let h='<div class="vts-top"><span class="vts-n">'+vtsU('scene')+' '+(st.i%L.length+1)+' / '+L.length+'</span><span class="vts-n">✓ '+st.ok+' / '+st.n+'</span></div>';
-  h+='<div class="vts-q"'+D+'>'+gamE(vtsQ(sc))+'</div>'+vtsSvg(sc);
+  h+='<div class="vts-q"'+D+'>'+gamE(vtsQ(sc))+'</div>'+vtsSvg(sc,0,st.done===null?'':(st.opts[st.done]===g?'ok':'no'));
   h+='<div class="vts-gap">'+(st.done===null?gamE(vtsGap(sc)).replace('___','<b class="vts-blank">___</b>'):gamE(sc.s).replace(gamE(g),'<mark class="tsg">'+gamE(g)+'</mark>'))+'</div>';
   h+='<div class="vtp-opts'+(st.opts.some(o=>String(o).length>18)?' wide':'')+'">';
   st.opts.forEach((o,i)=>{ let c='vtp-o'; if(st.done!==null){ if(o===g) c+=' ok'; else if(i===st.done) c+=' no'; }
@@ -9871,18 +9963,32 @@ function tomById(id){ return TOM_T.find(x=>x.id===id); }
 const TF_MOOD = {'😢':'sad','😨':'scared','😒':'bored','😬':'nervous','😕':'confused','😵':'dizzy','😂':'laugh','😍':'love','🤢':'yuck','😠':'angry','😜':'cheeky','🙂':'smile','😃':'grin','😀':'grin','😊':'blush','😮':'wow','😴':'sleep','😩':'tired','😎':'cool','🥱':'yawn','🙈':'hide','💪':'strong'};
 function tomFig(face, o){
   o = o||{};
-  const m = TF_MOOD[face]||'smile', F='var(--fg)', W=o.who||'tom';
-  const SK = m==='yuck' ? '#bbf7a0' : '#fcd9b6';
-  const HAIR = W==='sara' ? '#7c2d12' : (W==='max' ? '#ea580c' : '#6b3e1e');
-  const SHIRT = W==='sara' ? '#a855f7' : (W==='max' ? '#16a34a' : '#f97316');
-  const PANTS = W==='sara' ? '#e0b48a' : (W==='max' ? '#475569' : '#1e3a8a');
+  const m = TF_MOOD[face]||'smile', F='#2b1d14', W=o.who||'tom';
+  const SK = m==='yuck' ? '#c5f0a4' : (W==='sara' ? '#ffdcc4' : '#ffd3b0');
+  const SKD = m==='yuck' ? '#86c95f' : '#e3a07a';
+  const HAIR = W==='sara' ? '#8a3b12' : (W==='max' ? '#f26b1d' : '#5b3417');
+  const HAIRL = W==='sara' ? '#c0632a' : (W==='max' ? '#ffa45c' : '#93602f');
+  const SHIRT = W==='sara' ? '#9b5de5' : (W==='max' ? '#22a35a' : '#ff7a1a');
+  const SHIRTD = W==='sara' ? '#7c3fc6' : (W==='max' ? '#15803d' : '#e0600a');
+  const PANTS = W==='sara' ? SK : (W==='max' ? '#55657f' : '#2f62b8');
+  const IR = W==='sara' ? '#4f8a4a' : (W==='max' ? '#2f7fd1' : '#6b4423');
+  const SHOE = W==='sara' ? '#e0457b' : (W==='max' ? '#ef4444' : '#4a3426');
   const pose = o.pose || (m==='hide'?'hide':(m==='strong'?'flex':''));
   let g = '';
-  // Beine (Hose + Schuhe)
-  g += '<g class="tf-legL"><line x1="150" y1="150" x2="138" y2="184" stroke="'+PANTS+'" stroke-width="'+(W==='sara'?4.5:6)+'" stroke-linecap="round"/><ellipse cx="135" cy="186" rx="7" ry="3.6" fill="'+F+'"/></g>';
-  g += '<g class="tf-legR"><line x1="150" y1="150" x2="162" y2="184" stroke="'+PANTS+'" stroke-width="'+(W==='sara'?4.5:6)+'" stroke-linecap="round"/><ellipse cx="165" cy="186" rx="7" ry="3.6" fill="'+F+'"/></g>';
-  // Arme je nach Pose
-  const arm = (cls,x2,y2,ex) => '<g class="'+cls+'"><line x1="150" y1="123" x2="'+x2+'" y2="'+y2+'" stroke="'+SHIRT+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+x2+'" cy="'+y2+'" r="3.6" fill="'+SK+'" stroke="'+F+'" stroke-width="1.2"/>'+(ex||'')+'</g>';
+  // Beine: Hüfte -> Knie (leicht gebeugt) -> Fuß, mit Umriss, runde Schuhe
+  const leg = (cls,hx,fx,dir) => { const kx=((hx+fx)/2+dir*1.5).toFixed(1), sw=W==='sara'?4.6:7.6, d='M'+hx+' 147 Q'+kx+' 167 '+fx+' 182';
+    return '<g class="'+cls+'"><path d="'+d+'" stroke="'+F+'" stroke-width="'+(sw+2.6)+'" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="'+PANTS+'" stroke-width="'+sw+'" fill="none" stroke-linecap="round"/>'
+      +'<ellipse cx="'+(fx+dir*2.5)+'" cy="185.2" rx="7.6" ry="4.1" fill="'+SHOE+'" stroke="'+F+'" stroke-width="1.5"/><ellipse cx="'+(fx+dir*4)+'" cy="183.8" rx="2.6" ry="1.1" fill="#fff" opacity=".45"/></g>'; };
+  g += leg('tf-legL',145,139,-1) + leg('tf-legR',155,161,1);
+  // Arme: Schulter -> Ellbogen -> Hand, Ärmel in Shirt-Farbe
+  const armP = (side,x2,y2,ex,cls) => { const sx=side==='L'?141.5:158.5, sy=119.5, dx=x2-sx, dy=y2-sy, L=Math.max(1,Math.hypot(dx,dy));
+    let px=-dy/L, py=dx/L; const out=side==='L'?-1:1; if(Math.abs(px)>.25){ if(Math.sign(px)!==out){px=-px;py=-py;} } else if(py<0){px=-px;py=-py;}
+    const ex2=(sx+dx/2+px*3.2).toFixed(1), ey2=(sy+dy/2+py*3.2).toFixed(1), d='M'+sx+' '+sy+' Q'+ex2+' '+ey2+' '+x2+' '+y2;
+    const vx=(sx+(ex2-sx)*0.62).toFixed(1), vy=(sy+(ey2-sy)*0.62).toFixed(1);
+    return '<g class="'+(cls||'')+'"><path d="'+d+'" stroke="'+F+'" stroke-width="6.8" fill="none" stroke-linecap="round"/><path d="M'+sx+' '+sy+' L'+vx+' '+vy+'" stroke="'+F+'" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="'+d+'" stroke="'+SK+'" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M'+sx+' '+sy+' L'+vx+' '+vy+'" stroke="'+SHIRT+'" stroke-width="6.4" stroke-linecap="round"/>'
+      +'<circle cx="'+x2+'" cy="'+y2+'" r="4.1" fill="'+SK+'" stroke="'+F+'" stroke-width="1.4"/>'+(ex||'')+'</g>'; };
+  const arm = (cls,x2,y2,ex) => armP(cls==='tf-armL'?'L':'R',x2,y2,ex,cls);
   let aL=[128,141], aR=[172,141];
   if (pose==='up') { aL=[127,92]; aR=[173,92]; }
   if (pose==='hide') { aL=[143,94]; aR=[157,94]; }
@@ -9893,18 +9999,37 @@ function tomFig(face, o){
   if (pose==='head') { aR=[163,84]; }
   if (pose==='belly') { aL=[143,138]; aR=[157,138]; }
   if (pose==='mouth') { aR=[157,106]; }
-  // Körper (T-Shirt)
-  if (W==='sara') g += '<path d="M142 116 Q150 111 158 116 L168 156 Q150 161 132 156 Z" fill="'+SHIRT+'" stroke="'+F+'" stroke-width="2"/>';
-  else g += '<path d="M141 116 Q150 111 159 116 L161 152 Q150 155 139 152 Z" fill="'+SHIRT+'" stroke="'+F+'" stroke-width="2"/>'+(W==='max'?'<path d="M140.5 126 H159.5 M140 136 H160 M139.5 146 H160.5" stroke="#bbf7d0" stroke-width="3"/>':'');
+  // Hals
+  g += '<rect x="146" y="108" width="8" height="9" rx="2" fill="'+SKD+'"/>';
+  // Körper
+  if (W==='sara') {
+    g += '<path d="M140.5 121 Q141 113.5 150 113.5 Q159 113.5 159.5 121 L158.5 131 L169 155 Q160 160.5 150 158.5 Q140 160.5 131 155 L141.5 131 Z" fill="'+SHIRT+'" stroke="'+F+'" stroke-width="1.8" stroke-linejoin="round"/>';
+    g += '<path d="M146 113.8 Q150 118.5 154 113.8" fill="'+SK+'" stroke="'+F+'" stroke-width="1.2"/><path d="M141.6 131 Q150 134.5 158.4 131" stroke="#f9a8d4" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M133.5 152.5 Q141 156 150 154.8 Q159 156 166.5 152.5" stroke="'+SHIRTD+'" stroke-width="1.6" fill="none"/>';
+  } else {
+    g += '<path d="M138.6 146 L161.4 146 L162 152 Q150 156 138 152 Z" fill="'+(W==='max'?PANTS:PANTS)+'" stroke="'+F+'" stroke-width="1.6"/>';
+    const tor='M139 121 Q139.5 113.5 150 113.5 Q160.5 113.5 161 121 L161.6 148 Q150 151.5 138.4 148 Z';
+    g += '<path d="'+tor+'" fill="'+SHIRT+'"/>';
+    if (W==='max') g += '<path d="M139.2 127 H160.8 M139 134.5 H161 M138.8 142 H161.2" stroke="#bbf7d0" stroke-width="3.2"/>';
+    else g += '<path d="M150 121 V147" stroke="'+SHIRTD+'" stroke-width="1" opacity=".5"/><rect x="152.5" y="125" width="5.5" height="5" rx="1" fill="none" stroke="'+SHIRTD+'" stroke-width="1"/>';
+    g += '<path d="'+tor+'" fill="none" stroke="'+F+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M145.5 113.8 L150 119 L154.5 113.8" fill="'+SK+'" stroke="'+F+'" stroke-width="1.2" stroke-linejoin="round"/>';
+  }
   g += (pose==='hide') ? '' : arm('tf-armL',aL[0],aL[1],o.inL) + arm('tf-armR',aR[0],aR[1],o.inR);
   // Kopf
-  let hd = W==='sara' ? '<path d="M131 96 Q128 74 150 74 Q172 74 169 96 L173 124 Q160 128 158 112 L142 112 Q140 128 127 124 Z" fill="'+HAIR+'"/>' : '';
-  hd += '<circle cx="150" cy="96" r="17" fill="'+SK+'" stroke="'+F+'" stroke-width="2.5"/>';
-  if (W==='sara') hd += '<path d="M133 92 Q134 76 150 77 Q166 76 167 92 Q158 82 146 86 Q140 87 133 92 Z" fill="'+HAIR+'"/><circle cx="166" cy="84" r="4" fill="#f472b6"/><path d="M140.5 91.5 L139 89.8 M159.5 91.5 L161 89.8" stroke="'+F+'" stroke-width="1.2"/>';
-  else if (W==='max') hd += '<path d="M133 93 Q133 77 150 77 Q167 77 167 93 Z" fill="'+HAIR+'"/><path d="M137 84 L135 70 L143 79 L147 66 L152 78 L158 67 L160 80 L166 72 L164 86 Z" fill="'+HAIR+'"/><g fill="#c2410c" opacity=".7"><circle cx="140" cy="101" r=".9"/><circle cx="142.5" cy="103" r=".9"/><circle cx="160" cy="101" r=".9"/><circle cx="157.5" cy="103" r=".9"/></g>';
-  else hd += '<path d="M133 93 Q133 76 150 77 Q167 76 167 93 Q161 85 152 86 Q146 82 140 88 Q136 88 133 93 Z" fill="'+HAIR+'"/>';
-  if (W==='tom') hd += o.spiky ? '<path d="M141 80 L139 68 L146 78 L150 64 L154 78 L161 68 L159 80 Z" fill="'+HAIR+'"/>' : '<path d="M150 78 Q154 70 160 72 Q155 74 155 80 Z" fill="'+HAIR+'"/>';
-  const eye = (cx)=>'<circle cx="'+cx+'" cy="95" r="2.4" fill="'+F+'"/>';
+  let hd = W==='sara' ? '<path d="M129 96 Q125 69.5 150 69.5 Q175 69.5 171 96 Q173.5 112 176.5 122 Q173 131.5 165.5 127.5 Q167 134 159.5 131 L158.5 112 L141.5 112 L140.5 131 Q133 134 134.5 127.5 Q127 131.5 123.5 122 Q126.5 112 129 96 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M128 112 Q127 120 130 125 M172 112 Q173 120 170 125" stroke="'+HAIRL+'" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/>' : '';
+  if (W!=='sara') hd += '<circle cx="132.6" cy="98" r="4.3" fill="'+SK+'" stroke="'+F+'" stroke-width="1.6"/><path d="M133.6 96 Q131.5 98 133.6 100" stroke="'+SKD+'" stroke-width="1.2" fill="none"/>';
+  if (W!=='sara') hd += '<circle cx="167.4" cy="98" r="4.3" fill="'+SK+'" stroke="'+F+'" stroke-width="1.6"/><path d="M166.4 96 Q168.5 98 166.4 100" stroke="'+SKD+'" stroke-width="1.2" fill="none"/>';
+  if (W==='sara') hd += '<path d="M132.2 94 Q132.2 77 150 77 Q167.8 77 167.8 94 Q167.8 107.5 158.5 112.6 Q150 116.4 141.5 112.6 Q132.2 107.5 132.2 94 Z" fill="'+SK+'" stroke="'+F+'" stroke-width="1.8"/><circle cx="133.4" cy="106.8" r="1.9" fill="#fbbf24" stroke="#b45309" stroke-width=".7"/><circle cx="166.6" cy="106.8" r="1.9" fill="#fbbf24" stroke="#b45309" stroke-width=".7"/>'
+      +'<ellipse cx="139.6" cy="103" rx="3.3" ry="2.2" fill="#ff7f9a" opacity=".32"/><ellipse cx="160.4" cy="103" rx="3.3" ry="2.2" fill="#ff7f9a" opacity=".32"/><path d="M148.9 100.4 Q150 101.5 151.1 100.4" stroke="'+SKD+'" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  else hd += '<circle cx="150" cy="96" r="18" fill="'+SK+'" stroke="'+F+'" stroke-width="2"/><circle cx="139.3" cy="102.5" r="3.1" fill="#ff8fa3" opacity=".35"/><circle cx="160.7" cy="102.5" r="3.1" fill="#ff8fa3" opacity=".35"/><path d="M148.4 99.6 Q150 101.9 151.6 99.6" stroke="'+SKD+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  if (W==='sara') hd += '<path d="M132.4 96 Q130.8 75.5 150 74.6 Q169 75.2 168.2 95 Q166.2 84 160 80.6 Q152.5 87.6 137.8 87.4 Q134.2 89.5 132.4 96 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.3" stroke-linejoin="round"/><path d="M168 91 Q171.2 104 168.6 113.4 Q169.2 103 167 94.6 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.1" stroke-linejoin="round"/><path d="M139 81 Q146.5 76.8 156 78.2 M141 85 Q149 84 156.5 81.6" stroke="'+HAIRL+'" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+      +'<g transform="translate(162.5 80.5)"><circle cx="0" cy="-2.6" r="2.3" fill="#f472b6"/><circle cx="2.5" cy="-.8" r="2.3" fill="#f472b6"/><circle cx="1.6" cy="2.2" r="2.3" fill="#f472b6"/><circle cx="-1.6" cy="2.2" r="2.3" fill="#f472b6"/><circle cx="-2.5" cy="-.8" r="2.3" fill="#f472b6"/><circle r="1.5" fill="#fde047"/></g>'
+      ;
+  else if (W==='max') hd += '<path d="M132 95 Q131.5 77 150 76 Q168.5 77 168 95 Q163 87 150 86.5 Q137 87 132 95 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.3"/><path d="M134 89 L130.5 74 L140 80.5 L142.5 65.5 L150 78 L157.5 64.5 L160 80.5 L169.5 73.5 L166 89.5 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.3" stroke-linejoin="round"/><path d="M143 72 L146 79 M156 71 L154.5 78.5" stroke="'+HAIRL+'" stroke-width="1.6" stroke-linecap="round"/><g fill="#c2410c" opacity=".75"><circle cx="139.5" cy="101.5" r=".95"/><circle cx="142.3" cy="103.4" r=".95"/><circle cx="140" cy="104.6" r=".8"/><circle cx="160.5" cy="101.5" r=".95"/><circle cx="157.7" cy="103.4" r=".95"/><circle cx="160" cy="104.6" r=".8"/></g>';
+  else hd += '<path d="M131.6 95 Q130 75.5 150 75.5 Q170 75.5 168.4 95 Q166 86.5 159.5 84.5 Q154.5 89 146.5 85.5 Q140.5 88.5 136.5 86.5 Q133.5 89 131.6 95 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.3" stroke-linejoin="round"/><path d="M139.5 80.5 Q146 77.5 153 78.2" stroke="'+HAIRL+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  if (W==='tom') hd += o.spiky ? '<path d="M141 81 L138.5 67.5 L146 77.5 L150 63.5 L154 77.5 L161.5 67.5 L159 81 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.2" stroke-linejoin="round"/>' : '<path d="M149 77.5 Q152 67.5 163 69.5 Q157 72 158 79.5 Z" fill="'+HAIR+'" stroke="'+F+'" stroke-width="1.2" stroke-linejoin="round"/>';
+  const eye = W==='sara'
+    ? (cx)=>{ const o2=cx<150?-1:1; return '<path d="M'+(cx-4.1)+' 95.5 Q'+cx+' 90.6 '+(cx+4.1)+' 95.5 Q'+cx+' 99.2 '+(cx-4.1)+' 95.5 Z" fill="#fff"/><circle cx="'+cx+'" cy="95.4" r="2.6" fill="'+IR+'"/><circle cx="'+cx+'" cy="95.4" r="1.25" fill="'+F+'"/><circle cx="'+(cx+.9)+'" cy="94.4" r=".85" fill="#fff"/><circle cx="'+(cx-.8)+'" cy="96.4" r=".4" fill="#fff"/><path d="'+(o2<0?'M'+(cx-5.8)+' 92.9 Q'+(cx-4.9)+' 94.4 '+(cx-4.3)+' 95.6 Q'+cx+' 89.9 '+(cx+4.3)+' 95.6':'M'+(cx-4.3)+' 95.6 Q'+cx+' 89.9 '+(cx+4.3)+' 95.6 Q'+(cx+4.9)+' 94.4 '+(cx+5.8)+' 92.9')+'" stroke="'+F+'" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    : (cx)=>'<ellipse cx="'+cx+'" cy="95" rx="2.9" ry="3.5" fill="#fff" stroke="'+F+'" stroke-width="1.1"/><circle cx="'+(cx+.2)+'" cy="95.6" r="2.1" fill="'+IR+'"/><circle cx="'+(cx+.2)+'" cy="95.6" r="1.05" fill="'+F+'"/><circle cx="'+(cx+1)+'" cy="94.6" r=".75" fill="#fff"/>';
   const closed = (cx)=>'<path d="M'+(cx-3.5)+' 95 Q'+cx+' 98 '+(cx+3.5)+' 95" stroke="'+F+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
   let eyes='', mouth='', extra='';
   if (o.tvEyes) eyes = '<rect x="140.5" y="91.5" width="7" height="6" rx="1" fill="#93c5fd" stroke="'+F+'" stroke-width="1.4"/><rect x="152.5" y="91.5" width="7" height="6" rx="1" fill="#93c5fd" stroke="'+F+'" stroke-width="1.4"/>';
@@ -9917,7 +10042,7 @@ function tomFig(face, o){
     case 'cool': eyes='<rect x="138.5" y="91" width="10" height="7" rx="2.5" fill="#111"/><rect x="151.5" y="91" width="10" height="7" rx="2.5" fill="#111"/><line x1="148.5" y1="93" x2="151.5" y2="93" stroke="#111" stroke-width="1.5"/><text class="tf-spark" x="160" y="90" font-size="9">✨</text>'; mouth='<path d="M144 103 Q152 107 157 101" stroke="'+F+'" stroke-width="2" fill="none" stroke-linecap="round"/>'; break;
     case 'yawn': eyes = closed(144)+closed(156); mouth='<ellipse class="tf-yawn" cx="150" cy="102" rx="3.6" ry="4.4" fill="#7f1d1d"/>'; break;
     case 'hide': eyes=''; mouth='<path d="M144 103 Q150 108 156 103" stroke="'+F+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
-      extra='<line x1="150" y1="123" x2="141" y2="96" stroke="'+SHIRT+'" stroke-width="5" stroke-linecap="round"/><line x1="150" y1="123" x2="159" y2="96" stroke="'+SHIRT+'" stroke-width="5" stroke-linecap="round"/><circle cx="143" cy="94" r="5" fill="'+SK+'" stroke="'+F+'" stroke-width="1.2"/><circle cx="157" cy="94" r="5" fill="'+SK+'" stroke="'+F+'" stroke-width="1.2"/>'; break;
+      extra=armP('L',143,93)+armP('R',157,93); break;
     case 'strong': eyes='<g class="tf-eyes">'+eye(144)+eye(156)+'</g>'; mouth='<path d="M143 102 Q150 109 157 102" stroke="'+F+'" stroke-width="2" fill="#fff" stroke-linecap="round"/>'; extra='<path d="M140 89 L147 91 M153 91 L160 89" stroke="'+F+'" stroke-width="1.8" stroke-linecap="round"/>'; break;
     case 'dizzy': eyes='<path d="M141 92 L147 98 M147 92 L141 98 M153 92 L159 98 M159 92 L153 98" stroke="'+F+'" stroke-width="1.8" stroke-linecap="round"/>'; mouth='<path d="M144 105 Q147 102 150 105 Q153 108 156 105" stroke="'+F+'" stroke-width="2" fill="none"/>'; break;
     case 'laugh': eyes='<path d="M140.5 95 Q144 90.5 147.5 95 M152.5 95 Q156 90.5 159.5 95" stroke="'+F+'" stroke-width="2" fill="none" stroke-linecap="round"/>'; mouth='<path d="M141 100 Q150 115 159 100 Z" fill="#7f1d1d"/><path d="M145 106 Q150 110 155 106" stroke="#f87171" stroke-width="2.2" fill="none"/>'; extra='<path class="tf-sweat" d="M137 97 Q140 102 137 104 Q134 102 137 97 Z" fill="#60a5fa"/><path class="tf-sweat" style="animation-delay:.6s" d="M163 97 Q166 102 163 104 Q160 102 163 97 Z" fill="#60a5fa"/>'; break;
@@ -9930,12 +10055,12 @@ function tomFig(face, o){
     case 'bored': eyes='<path d="M140.5 94 H147.5 M152.5 94 H159.5" stroke="'+F+'" stroke-width="1.8" stroke-linecap="round"/><circle cx="144" cy="96.2" r="1.8" fill="'+F+'"/><circle cx="156" cy="96.2" r="1.8" fill="'+F+'"/>'; mouth='<path d="M145 105 H155" stroke="'+F+'" stroke-width="2" stroke-linecap="round"/>'; break;
     case 'nervous': eyes='<g class="tf-eyes">'+eye(144)+eye(156)+'</g>'; mouth='<rect x="143" y="101.5" width="14" height="6" rx="2" fill="#fff" stroke="'+F+'" stroke-width="1.5"/><path d="M143 104.5 H157 M147.5 101.5 V107.5 M152.5 101.5 V107.5" stroke="'+F+'" stroke-width="1"/>'; extra='<path d="M139 89 L147 88 M153 88 L161 89" stroke="'+F+'" stroke-width="1.5" stroke-linecap="round"/><path class="tf-sweat" d="M165 86 Q168 91 165 93 Q162 91 165 86 Z" fill="#60a5fa"/>'; break;
     case 'confused': eyes='<g class="tf-eyes">'+eye(144)+eye(156)+'</g>'; mouth='<path d="M144 104 Q147 101.5 150 104 Q153 106.5 156 104" stroke="'+F+'" stroke-width="2" fill="none" stroke-linecap="round"/>'; extra='<path d="M140 89 L147 90 M153 88 Q156 84.5 160 87" stroke="'+F+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><text class="tf-spark" x="166" y="86" font-size="14" fill="#f59e0b" font-weight="700">?</text>'; break;
-    default: eyes = eyes||'<g class="tf-eyes">'+eye(144)+eye(156)+'</g>'; mouth='<path d="M144 102 Q150 107 156 102" stroke="'+F+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    default: eyes = eyes||'<g class="tf-eyes">'+eye(144)+eye(156)+'</g>'; mouth='<path d="M144 102 Q150 107 156 102" stroke="'+F+'" stroke-width="2" fill="none" stroke-linecap="round"/>'; extra='<path d="M140.3 89.6 Q143.8 87.8 147.2 89.3 M152.8 89.3 Q156.2 87.8 159.7 89.6" stroke="'+HAIR+'" stroke-width="1.7" fill="none" stroke-linecap="round"/>'; if (W==='sara'){ mouth='<path d="M144.8 103 Q147.4 101.6 150 102.6 Q152.6 101.6 155.2 103 Q150 104.4 144.8 103 Z" fill="#d9475f"/><path d="M144.8 103 Q150 108.4 155.2 103 Q150 104.8 144.8 103 Z" fill="#f06c84"/><ellipse cx="151.2" cy="105.2" rx="1.3" ry=".5" fill="#fff" opacity=".6"/>'; extra='<path d="M139.8 89.2 Q143.6 86.6 147.6 88.4 M152.4 88.4 Q156.4 86.6 160.2 89.2" stroke="'+HAIR+'" stroke-width="1.3" fill="none" stroke-linecap="round"/>'; }
   }
   if (o.stubble) extra += '<g class="tf-stub" fill="'+F+'" opacity=".6"><circle cx="143" cy="106" r=".8"/><circle cx="146" cy="109" r=".8"/><circle cx="150" cy="110" r=".8"/><circle cx="154" cy="109" r=".8"/><circle cx="157" cy="106" r=".8"/><circle cx="148" cy="107" r=".7"/><circle cx="152" cy="107" r=".7"/></g>';
   const head = '<g class="tf-head'+(o.nod?' tf-nod':'')+'">'+hd+eyes+mouth+extra+'</g>';
   g += head;
-  if (!o.noLabel) g += '<text x="150" y="70" text-anchor="middle" class="tom-lbl">'+(W==='sara'?'Sara':(W==='max'?'John':'Tom'))+'</text>';
+  if (!o.noLabel) g += '<text x="150" y="62" text-anchor="middle" class="tom-lbl">'+(W==='sara'?'Sara':(W==='max'?'John':'Tom'))+'</text>';
   if (W==='max') g = '<g transform="translate(150 186) scale(.64) translate(-150 -186)">'+g+'</g>';
   return g;
 }
