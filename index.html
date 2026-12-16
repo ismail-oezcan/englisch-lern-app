@@ -923,21 +923,10 @@ select.kx-in{margin-left:4px}
             <div>
               <div style="font-size:11px;font-weight:600;color:var(--fg-muted);margin-bottom:4px">📂 KATEGORIE *</div>
               <select id="vok-new-cat" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg-2);color:var(--fg);font-size:14px;font-family:var(--font);outline:none">
-                <option value="nov04">🏙️ 04.11 – In the city</option>
-                <option value="nov09">💬 09.11 – Conversation & Icons</option>
-                <option value="nov09b">✍️ 09.11 – Klassen-Vokabeln (Teil 2)</option>
-                <option value="nov10">🗣️ 10.11 – Small Talk & Frequency</option>
-                <option value="nov11">😤 11.11 – Emotions &amp; Presentations</option>
-                <option value="nov12">🧘 12.11 – Leisure &amp; Careers</option>
-                <option value="nov13">🏢 13.11 – Human Resources &amp; IELTS</option>
-                <option value="nov15">🎉 15.11 – Social Life &amp; Night Out</option>
-                <option value="nov16">🇮🇳 16.11 – International India</option>
-                <option value="nov17">✉️ 17.11 – Emails &amp; Airport</option>
-                <option value="nov19">💼 19.11 – Jobs &amp; Work</option>
-                <option value="dec15">📱 15.12 – Modern manners, Handy &amp; Tafel (used to, once in a blue moon)</option>
-                <option value="dec15b">🌦️ 15.12 – A weather forecast &amp; Biografie (Linkers)</option>
                 <option value="dec16">📺 16.12 – Unit 07 Must see!: Fernsehen &amp; Filme</option>
                 <option value="dec16b">🧠 16.12 – Arbeitsblätter: Memory, Unfall, Passiv &amp; Paket</option>
+                <option value="dec15">📱 15.12 – Modern manners, Handy &amp; Tafel (used to, once in a blue moon)</option>
+                <option value="dec15b">🌦️ 15.12 – A weather forecast &amp; Biografie (Linkers)</option>
                 <option value="dec14">📺 14.12 – Advertising &amp; Brands: Werbung, Slogans, Marken</option>
                 <option value="dec14b">🍈 14.12 – Bad smell, hard sell? · PechaKucha · Hedging</option>
                 <option value="dec13">🗣️ 13.12 – Natürlich sprechen: actually, by the way &amp; Co.</option>
@@ -973,13 +962,24 @@ select.kx-in{margin-left:4px}
                 <option value="nov23b">☀️ 23.11 – Daily Routine</option>
                 <option value="nov23">🕐 23.11 – What time is it?</option>
                 <option value="nov20">📝 20.11 – Progress Test &amp; Tenses</option>
+                <option value="nov19">💼 19.11 – Jobs &amp; Work</option>
                 <option value="nov18">⚖️ 18.11 – Differences &amp; Conflict</option>
+                <option value="nov17">✉️ 17.11 – Emails &amp; Airport</option>
+                <option value="nov16">🇮🇳 16.11 – International India</option>
+                <option value="nov15">🎉 15.11 – Social Life &amp; Night Out</option>
+                <option value="nov13">🏢 13.11 – Human Resources &amp; IELTS</option>
+                <option value="nov12">🧘 12.11 – Leisure &amp; Careers</option>
+                <option value="nov11">😤 11.11 – Emotions &amp; Presentations</option>
+                <option value="nov10">🗣️ 10.11 – Small Talk & Frequency</option>
+                <option value="nov09">💬 09.11 – Conversation & Icons</option>
+                <option value="nov09b">✍️ 09.11 – Klassen-Vokabeln (Teil 2)</option>
                 <option value="nov06">💬 06.11 – Giving Opinions</option>
+                <option value="nov04">🏙️ 04.11 – In the city</option>
+                <option value="nov02b">🏙️ 02.11 – Stadt &amp; Feste</option>
+                <option value="nov02">📝 02.11 – Kurs-Wörter</option>
                 <option value="unit8b">💬 Unit 8B – Comment Adverbs</option>
                 <option value="generations">👨‍👩‍👧 Generationen</option>
                 <option value="kitchen">🍳 Küche &amp; Kochen</option>
-                <option value="nov02b">🏙️ 02.11 – Stadt &amp; Feste</option>
-                <option value="nov02">📝 02.11 – Kurs-Wörter</option>
                 <option value="unit6a">🎬 Unit 6A – Drehorte</option>
                 <option value="general">📝 Allgemein</option>
                 <option value="comm">💬 Kommunikation</option>
@@ -5541,10 +5541,10 @@ function addCustomVok() {
 /* ========== VOKABELN ========== */
 // Gruppen-Definitionen: Reihenfolge neueste zuerst
 const VOK_GROUPS = [
-  { key:'dec15', label:'📱 15.12 – Modern manners, Handy & Tafel (used to, once in a blue moon)', date:'15.12' },
-  { key:'dec15b', label:'🌦️ 15.12 – A weather forecast & Biografie (Linkers)', date:'15.12' },
   { key:'dec16', label:'📺 16.12 – Unit 07 Must see!: Fernsehen & Filme', date:'16.12' },
   { key:'dec16b', label:'🧠 16.12 – Arbeitsblätter: Memory, Unfall, Passiv & Paket', date:'16.12' },
+  { key:'dec15', label:'📱 15.12 – Modern manners, Handy & Tafel (used to, once in a blue moon)', date:'15.12' },
+  { key:'dec15b', label:'🌦️ 15.12 – A weather forecast & Biografie (Linkers)', date:'15.12' },
   { key:'dec14', label:'📺 14.12 – Advertising & Brands: Werbung, Slogans, Marken', date:'14.12' },
   { key:'dec14b', label:'🍈 14.12 – Bad smell, hard sell? · PechaKucha · Hedging', date:'14.12' },
   { key:'dec13', label:'🗣️ 13.12 – Natürlich sprechen: actually, by the way & Co.', date:'13.12' },
